@@ -119,3 +119,13 @@ npm run prisma:seed
 ```
 
 If `prisma migrate dev` says the database is out of sync with your migration files (for example after a migration file was deleted or replaced), this reset fixes it.
+
+
+## Deployment
+- login to server
+- go to directory
+- take latest pull
+- run "npm run build"
+- pm2 list (to get appID or appName)
+- restart server using 
+  - pm2 restart <appId or appName>
