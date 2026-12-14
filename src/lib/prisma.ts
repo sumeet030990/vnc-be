@@ -18,6 +18,9 @@ const adapter = new PrismaMariaDb({
   password: decodeURIComponent(url.password),
   database: url.pathname.slice(1),
   connectionLimit: 10,
+  // MySQL 8 logs users in with `caching_sha2_password`, which the mariadb driver
+  // can't complete over a non-SSL connection unless it may fetch the server's key.
+  allowPublicKeyRetrieval: true,
 })
 
 const prisma = new PrismaClient({ adapter })
