@@ -46,10 +46,11 @@ export function countUsers(
   return db.users.count({ where })
 }
 
+// Leave `skip` and `take` undefined to get every match.
 export function findUsers(
   where: Prisma.UsersWhereInput,
-  skip: number,
-  take: number,
+  skip: number | undefined,
+  take: number | undefined,
   db: DbClient = prisma,
 ) {
   return db.users.findMany({

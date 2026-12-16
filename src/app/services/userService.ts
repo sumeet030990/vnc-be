@@ -69,6 +69,7 @@ export async function ensureNoUsersInRole(roleId: number) {
 export async function listUsers({
   page,
   pageSize,
+  all,
   search,
   roleId,
 }: ListUsersQuery) {
@@ -84,6 +85,11 @@ export async function listUsers({
         { gst_number: { contains: search } },
       ],
     }),
+  }
+
+  if (all) {
+    const users = await userRepository.findUsers(where, undefined, undefined)
+    return { users, total: users.length, page: 1, pageSize: users.length }
   }
 
   const [users, total] = await Promise.all([

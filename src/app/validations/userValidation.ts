@@ -96,6 +96,11 @@ export const listUsersQuerySchema = z.object({
     .min(1, { error: 'Page size must be 1 or more' })
     .max(100, { error: 'Page size must be 100 or less' })
     .default(20),
+  // `all=true` skips paging and returns every match, for dropdowns.
+  all: z
+    .enum(['true', 'false'], { error: 'All must be true or false' })
+    .default('false')
+    .transform((value) => value === 'true'),
   search: z.string().trim().max(MAX_TEXT).optional(),
   roleId: z.coerce
     .number({ error: 'Role must be a number' })
