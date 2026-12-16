@@ -60,3 +60,15 @@ export function findSellerReportItems(
     ],
   })
 }
+
+// Total seller commission on every item billed in the date range.
+export function sumSellerCommission(
+  from: Date,
+  to: Date,
+  db: DbClient = prisma,
+) {
+  return db.bill_items.aggregate({
+    where: { bill: { bill_date: { gte: from, lte: to } } },
+    _sum: { seller_commision_amount: true },
+  })
+}

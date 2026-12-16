@@ -1,5 +1,6 @@
 import { Prisma } from '../../generated/prisma/client'
 import { toDateOnly } from '../../lib/financialYear'
+import { DateRange } from '../../lib/profit'
 import { round2 } from '../../lib/round'
 import { HttpError } from '../../lib/httpError'
 import prisma, { DbClient } from '../../lib/prisma'
@@ -185,4 +186,10 @@ export async function getBuyerReport(
       buyer_commision_amount: round2(totals.buyer_commision_amount),
     },
   }
+}
+
+// Buyer commission earned in the date range; 0 when there are no bills.
+export async function getBuyerCommission({ from, to }: DateRange) {
+  const { _sum } = await billRepository.sumBuyerCommission(from, to)
+  return _sum.buyer_commision_amount ?? 0
 }

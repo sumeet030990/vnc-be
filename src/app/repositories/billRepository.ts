@@ -147,3 +147,15 @@ export function findBuyerReportBills(
     orderBy: [{ bill_date: 'asc' }, { id: 'asc' }],
   })
 }
+
+// Total buyer commission on every bill in the date range.
+export function sumBuyerCommission(
+  from: Date,
+  to: Date,
+  db: DbClient = prisma,
+) {
+  return db.bills.aggregate({
+    where: { bill_date: { gte: from, lte: to } },
+    _sum: { buyer_commision_amount: true },
+  })
+}

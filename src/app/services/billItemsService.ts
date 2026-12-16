@@ -1,4 +1,5 @@
 import { toDateOnly } from '../../lib/financialYear'
+import { DateRange } from '../../lib/profit'
 import { round2 } from '../../lib/round'
 import * as billItemsRepository from '../repositories/billItemsRepository'
 import { ReportRangeQuery } from '../validations/reportValidation'
@@ -43,4 +44,10 @@ export async function getSellerReport(
       seller_commision_amount: round2(totals.seller_commision_amount),
     },
   }
+}
+
+// Seller commission earned in the date range; 0 when there are no bills.
+export async function getSellerCommission({ from, to }: DateRange) {
+  const { _sum } = await billItemsRepository.sumSellerCommission(from, to)
+  return _sum.seller_commision_amount ?? 0
 }
