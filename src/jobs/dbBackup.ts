@@ -51,6 +51,9 @@ export async function runDbBackup(): Promise<string> {
     dump.on('error', reject)
     dump.on('close', (code) => resolve(code ?? 1))
   })
+  // If mysqldump can't start, this fails before it is awaited below. Without a
+  // handler here, Node would treat that as unhandled and stop the whole server.
+  exited.catch(() => {})
 
   try {
     await pipeline(dump.stdout, createGzip(), createWriteStream(filePath))
