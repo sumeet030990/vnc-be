@@ -9,5 +9,5 @@ runDbBackup()
   })
   .catch((err) => {
     console.error('Backup failed:', err)
-    process.exit(1)
+    process.exitCode = 1
   })

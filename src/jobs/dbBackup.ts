@@ -5,6 +5,7 @@ import path from 'node:path'
 import { pipeline } from 'node:stream/promises'
 import { createGzip } from 'node:zlib'
 import { schedule } from 'node-cron'
+import { logger } from '../lib/logger'
 
 const BACKUP_DIR = path.resolve(process.env.BACKUP_DIR || 'backups')
 const RETENTION_DAYS = Number(process.env.BACKUP_RETENTION_DAYS) || 7
@@ -85,13 +86,13 @@ export function scheduleDbBackup() {
       try {
         const file = await runDbBackup()
         await pruneOldBackups()
-        console.log(`[db-backup] Saved ${file}`)
+        logger.info(`[db-backup] Saved ${file}`)
       } catch (err) {
-        console.error('[db-backup] Failed:', err)
+        logger.error('[db-backup] Failed:', err)
       }
     },
     { name: 'db-backup', noOverlap: true, timezone: process.env.BACKUP_TZ },
   )
 
-  console.log(`[db-backup] Scheduled with "${SCHEDULE}", keeping ${RETENTION_DAYS} days`)
+  logger.info(`[db-backup] Scheduled with "${SCHEDULE}", keeping ${RETENTION_DAYS} days`)
 }

@@ -11,9 +11,11 @@ import billRouter from './routes/billRoutes'
 import companyRouter from './routes/companyRoutes'
 import reportRouter from './routes/reportRoutes'
 import { errorHandler, notFoundHandler } from './app/middlewares/errorHandler'
+import { requestLogger } from './app/middlewares/requestLogger'
 
 const app = express()
 
+app.use('/api', requestLogger)
 app.use(cors())
 app.use(express.json())
 

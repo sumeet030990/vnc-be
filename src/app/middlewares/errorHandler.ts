@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express'
 import { sendError } from '../../lib/apiResponse'
 import { HttpError } from '../../lib/httpError'
+import { logger } from '../../lib/logger'
 
 export function errorHandler(
   err: unknown,
@@ -13,7 +14,7 @@ export function errorHandler(
     return
   }
 
-  console.error(err)
+  logger.error(err)
   sendError(res, 500, 'Something went wrong')
 }
 

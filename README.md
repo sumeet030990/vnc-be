@@ -44,6 +44,9 @@ Set these in `.env`, which is git-ignored. Never commit real values.
 | `JWT_SECRET`     | Yes      | —       | Secret used to sign login tokens. Use a long random string          |
 | `JWT_EXPIRES_IN` | No       | `1d`    | How long a login token stays valid (e.g. `8h`, `7d`)                |
 | `FRONTEND_DIR`   | No       | —       | Folder of the built UI. When set, the server also serves the UI     |
+| `LOG_DIR`        | No       | `logs`  | Folder for the daily log files (`app-YYYY-MM-DD.log`)               |
+| `LOG_RETENTION_DAYS` | No   | `30`    | Days to keep log files before they are deleted                      |
+| `LOG_LEVEL`      | No       | `info`  | Lowest level to log: `error`, `warn`, `info` or `debug`             |
 
 Use the `mysql://` form of `DATABASE_URL`. The Prisma CLI reads it as-is, and [src/lib/prisma.ts](src/lib/prisma.ts) converts it into the config the MariaDB driver adapter needs at runtime.
 
@@ -125,6 +128,7 @@ If `prisma migrate dev` says the database is out of sync with your migration fil
 - login to server
 - go to directory
 - take latest pull
+- run "npm install" (if dependencies changed)
 - run "npm run build"
 - pm2 list (to get appID or appName)
 - restart server using 
